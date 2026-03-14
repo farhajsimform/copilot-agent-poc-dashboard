@@ -58,7 +58,7 @@ const StockChart: React.FC<StockChartProps> = ({ data }) => {
       x: {
         type: 'time' as const,
         time: {
-          unit: 'day' as 'day',
+          unit: 'day' as const,
         },
         title: {
           display: true,
