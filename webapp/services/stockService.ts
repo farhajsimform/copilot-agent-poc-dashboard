@@ -1,5 +1,4 @@
 import axios from 'axios';
-import { toast } from 'react-toastify';
 
 const API_KEY = 'your_alpha_vantage_api_key'; // Replace with your actual API key
 const BASE_URL = 'https://www.alphavantage.co/query';
@@ -16,7 +15,6 @@ export const fetchStockData = async (symbol: string, functionType: string = 'TIM
 
     return response.data;
   } catch (error) {
-    toast.error('Error fetching stock data. Please try again.');
     console.error('Error fetching stock data:', error);
     throw error;
   }
@@ -39,7 +37,6 @@ export const getStockTimeSeries = async (symbol: string) => {
       };
     });
   } catch (error) {
-    toast.error('Error parsing stock time series data. Please try again.');
     console.error('Error parsing stock time series data:', error);
     throw error;
   }

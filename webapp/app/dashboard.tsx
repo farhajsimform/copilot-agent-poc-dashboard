@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
+interface StockDataPoint {
+  date: string;
+  closingPrice: number;
+}
 
 const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (
@@ -18,7 +21,7 @@ import { getStockTimeSeries } from "../services/stockService";
 const Dashboard = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [stockData, setStockData] = useState<any[]>([]);
+  const [stockData, setStockData] = useState<StockDataPoint[]>([]);
   const [timeRange, setTimeRange] = useState('1D');
 
   const handleSearch = async (event: React.FormEvent) => {
@@ -33,16 +36,15 @@ const Dashboard = () => {
     try {
       const data = await getStockTimeSeries(stockTicker);
       setStockData(data);
-    } catch (err) {
+    } catch {
       setError("Failed to fetch stock data. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  const filterDataByTimeRange = () => {
-    const now = new Date();
-    let filteredData;
+  const filterDataByTimeRange = (): StockDataPoint[] => {
+    let filteredData: StockDataPoint[];
 
     switch (timeRange) {
       case '1D':
@@ -115,8 +117,8 @@ const Dashboard = () => {
         <section className="bg-white p-4 rounded shadow">
           <h2 className="text-xl font-semibold mb-4">Chart</h2>
           <div className="h-64 bg-gray-200 flex items-center justify-center">
-            {stockData.length > 0 ? (
-              <p>Chart Placeholder with Data for {timeRange}</p>
+            {filterDataByTimeRange().length > 0 ? (
+              <p>Chart Placeholder with Data for {timeRange} ({filterDataByTimeRange().length} data points)</p>
             ) : (
               <p>No data available</p>
             )}
